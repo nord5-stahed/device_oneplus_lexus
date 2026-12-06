@@ -10,10 +10,22 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from lexus device
 $(call inherit-product, device/oneplus/lexus/device.mk)
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# Inherit some common RR stuff.
+$(call inherit-product, vendor/rr/config/common_full_phone.mk)
 
-PRODUCT_NAME := lineage_lexus
+# Disable EPPE
+TARGET_DISABLE_EPPE := true
+
+# RR flags
+TARGET_EXCLUDES_AUDIOFX := true
+TARGET_SUPPORTS_BLUR := true
+TARGET_SUPPORTS_QUICK_TAP := true
+TARGET_FACE_UNLOCK_SUPPORTED := true
+TARGET_HAS_UDFPS := true
+WITH_GMS := true
+RR_MAINTAINER := stahed
+
+PRODUCT_NAME := rr_lexus
 PRODUCT_DEVICE := lexus
 PRODUCT_MANUFACTURER := OnePlus
 PRODUCT_BRAND := OnePlus
